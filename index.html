@@ -586,6 +586,42 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 }
 @media(max-width:380px){.call-pill{padding:9px 11px;gap:7px}.call-pill .num{font-size:.8rem}.brand .logo-img{width:112px}}
 
+.build{background:var(--ink);color:#fff;position:relative}
+.build.live{height:420vh}
+.build-pin{position:relative;height:calc(100vh - 74px);min-height:520px;overflow:hidden}
+.build.live .build-pin{position:sticky;top:74px}
+.build-stage,.build-stage img,.build-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.build-stage img,.build-stage canvas{object-fit:cover;object-position:50% 40%;display:block}
+.build-stage canvas{opacity:0}
+.build.drawn .build-stage canvas{opacity:1}
+.build-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 78% at 0 0,rgba(var(--ink-rgb),.9) 0%,rgba(var(--ink-rgb),.62) 45%,transparent 100%),linear-gradient(0deg,rgba(var(--ink-rgb),.94) 0%,rgba(var(--ink-rgb),.78) 11%,transparent 24%)}
+.build-head{position:absolute;z-index:2;left:max(22px,calc((100% - var(--maxw))/2 + 22px));top:36px;max-width:300px}
+.build-head .h-sec{color:#fff;font-size:clamp(1.7rem,2.5vw,2.5rem);line-height:1.12}
+.build-head p{margin-top:12px;color:var(--on-ink-2);transition:opacity .3s ease}
+.build.done .build-head p{opacity:0}
+.build:not(.live) .build-head p{display:none}
+.build-steps{position:absolute;z-index:2;left:max(22px,calc((100% - var(--maxw))/2 + 22px));right:max(22px,calc((100% - var(--maxw))/2 + 22px));bottom:26px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.build-steps li{opacity:.74;transition:opacity .3s ease}
+.build-steps li.on,.build:not(.live) .build-steps li{opacity:1}
+.build-steps i{display:block;height:3px;border-radius:3px;background:linear-gradient(var(--brand-lt),var(--brand-lt)) 0 0/calc(var(--p,0)*100%) 100% no-repeat rgba(255,255,255,.28);margin-bottom:12px}
+.build-steps strong{display:block;font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.3}
+.build-steps span{display:block;font-size:.88rem;line-height:1.45;color:var(--on-ink-2)}
+@media(max-width:860px){
+  .build.live{height:360vh;height:360svh}
+  .build-pin{height:calc(100vh - 74px);height:calc(100svh - 74px);min-height:0;display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .build:not(.live) .build-pin{height:auto;padding:44px 0}
+  .build-head,.build-steps{position:static;max-width:none;padding:0 20px}
+  .build-head p{margin-top:8px}
+  .build-stage{position:relative;inset:auto;flex:0 1 auto;min-height:0;aspect-ratio:880/794;height:auto;max-height:56vh}
+  .build-stage::after{display:none}
+  .build-steps{gap:8px;position:relative;left:auto;right:auto;bottom:auto;padding-bottom:62px}
+  .build-steps i{margin:0;height:4px}
+  .build-steps strong,.build-steps span{position:absolute;left:20px;right:20px;opacity:0;transition:opacity .25s ease}
+  .build-steps strong{top:14px}.build-steps span{top:38px;font-size:.92rem}
+  .build-steps li,.build-steps li.on{opacity:1}
+  .build-steps li.on strong,.build-steps li.on span{opacity:1}
+}
+
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--rv-d,0s),transform .8s cubic-bezier(.22,1,.36,1) var(--rv-d,0s)}
 .rv.in{opacity:1;transform:none}
 .rv.rv-pre{transition:none!important}
@@ -772,29 +808,34 @@ body .why-list p{color:var(--on-ink-2)}
   </div>
 </section>
 
+<section class="build" id="build">
+  <div class="build-pin">
+    <div class="build-head">
+      <span class="eyebrow on-dark">New build, near Bakewell</span>
+      <h2 class="h-sec">From Shell to Family Home</h2>
+      <p>Keep scrolling to build it.</p>
+    </div>
+    <div class="build-stage">
+      <picture><source media="(max-width:860px)" srcset="media/build/p38.webp"><img src="media/build/d51.webp" width="1440" height="810" loading="lazy" alt="A finished stone family home with a slate roof, patio and gravel drive, built from an open shell"></picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <ol class="build-steps">
+      <li class="on"><i aria-hidden="true"></i><strong>The shell</strong><span>Stone walls and open rafters</span></li>
+      <li><i aria-hidden="true"></i><strong>The roof</strong><span>Natural slate and roof windows</span></li>
+      <li><i aria-hidden="true"></i><strong>Windows and doors</strong><span>Glazing and front door in</span></li>
+      <li><i aria-hidden="true"></i><strong>The grounds</strong><span>Patio, planting and drive</span></li>
+    </ol>
+  </div>
+</section>
+
 <section class="ba pad" id="ba">
   <div class="wrap center">
     <span class="eyebrow">See The Difference</span>
     <h2 class="h-sec">Before and After</h2>
-    <p class="lead">Watch open rafters, a tired rear wing and an empty barn become finished homes.</p>
+    <p class="lead">Two more homes, from a dark rear wing and an empty barn to rooms people live in.</p>
   </div>
   <div class="wrap">
     <div class="ba-cases">
-
-      <article class="case case--wide">
-        <div class="case-media">
-          <div class="case-frame">
-            <span class="case-badge">Before → After</span>
-            <video src="media/t1.mp4" autoplay muted loop playsinline preload="auto" aria-label="Before and after: a stone house shell under scaffold becomes a finished slate roofed home"></video>
-          </div>
-        </div>
-        <div class="case-body">
-          <span class="eyebrow">New build</span>
-          <h3>Stone Family Home, Built in Full</h3>
-          <p>What began as open rafters, scaffold and spoil heaps is now a detached stone home with a natural slate roof. We handled the structure, the roof, the glazing and the grounds around it.</p>
-          <span class="case-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Near Bakewell</span>
-        </div>
-      </article>
 
       <article class="case case--wide">
         <div class="case-media">
@@ -1588,6 +1629,76 @@ body .why-list p{color:var(--on-ink-2)}
     var win = window.open(url, "_blank");
     if (!win) window.location.href = url;
   });
+})();
+</script>
+<script>
+
+(function(){
+  var sec = document.getElementById("build");
+  if (!sec || !("IntersectionObserver" in window)) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var cv = sec.querySelector("canvas"), cx = cv.getContext("2d"), pin = sec.querySelector(".build-pin");
+  var steps = sec.querySelectorAll(".build-steps li"), marks = [0, .13, .43, .63, .93];
+  var mq = matchMedia("(max-width:860px)"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var set, pos = 0, raf = 0, near = false, last = "";
+  function make(){
+    var phone = mq.matches, n = phone ? 39 : 52;
+    set = {pre: phone ? "p" : "d", n: n, w: phone ? 880 : 1440, h: phone ? 794 : 810, im: [], ok: [], started: false};
+    cv.width = set.w; cv.height = set.h; last = "";
+  }
+  function load(){
+    if (set.started) return;
+    set.started = true;
+    var s = set, order = [], seen = {}, live = 0;
+    [8, 4, 2, 1].forEach(function(g){ for (var i = 0; i < s.n; i += g) if (!seen[i]){ seen[i] = 1; order.push(i); } });
+    function next(){
+      while (live < 6 && order.length) (function(i){
+        var im = new Image(); live++;
+        im.onload = function(){ (im.decode ? im.decode() : Promise.resolve()).catch(function(){}).then(function(){ s.im[i] = im; s.ok[i] = 1; live--; next(); if (s === set){ last = ""; kick(); } }); };
+        im.onerror = function(){ live--; next(); };
+        im.src = "media/build/" + s.pre + (i < 10 ? "0" : "") + i + ".webp";
+      })(order.shift());
+    }
+    next();
+  }
+  function goal(){
+    var r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0;
+    return Math.max(0, Math.min(1, (top - r.top) / Math.max(1, r.height - pin.offsetHeight)));
+  }
+  function draw(){
+    var f = Math.max(0, Math.min(1, (pos - .04) / .89)) * (set.n - 1), a = Math.floor(f), b = a + 1, t = f - a;
+    while (a > 0 && !set.ok[a]) a--;
+    if (!set.ok[a]) return;
+    if (a !== Math.floor(f) || !set.ok[b]) t = 0;
+    var key = a + ":" + t.toFixed(2);
+    if (key !== last){
+      last = key;
+      cx.globalAlpha = 1; cx.drawImage(set.im[a], 0, 0, set.w, set.h);
+      if (t > .01){ cx.globalAlpha = t; cx.drawImage(set.im[b], 0, 0, set.w, set.h); }
+      sec.classList.add("drawn");
+    }
+    sec.classList.toggle("done", pos > .9);
+    steps.forEach(function(li, i){
+      li.classList.toggle("on", pos >= marks[i] && (i === 3 || pos < marks[i + 1]));
+      li.style.setProperty("--p", Math.max(0, Math.min(1, (pos - marks[i]) / (marks[i + 1] - marks[i]))).toFixed(3));
+    });
+  }
+  function tick(){
+    raf = 0;
+    var g = goal(), d = g - pos;
+    pos = calm || Math.abs(d) < .0008 ? g : pos + d * .2;
+    draw();
+    if (pos !== g) kick();
+  }
+  function kick(){ if (near && !raf) raf = requestAnimationFrame(tick); }
+  make(); sec.classList.add("live");
+  new IntersectionObserver(function(e){
+    near = e[0].isIntersecting;
+    if (near){ load(); kick(); }
+  }, {rootMargin: "1200px 0px"}).observe(sec);
+  addEventListener("scroll", kick, {passive: true});
+  addEventListener("resize", kick);
+  mq.addEventListener("change", function(){ make(); if (near){ load(); kick(); } });
 })();
 </script>
 

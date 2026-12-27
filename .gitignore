@@ -9,3 +9,5 @@
 !media/
 !media/*.mp4
 !link-card.jpg
+!media/build/
+!media/build/*.webp
