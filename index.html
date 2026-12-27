@@ -1695,7 +1695,7 @@ body .why-list p{color:var(--on-ink-2)}
   new IntersectionObserver(function(e){
     near = e[0].isIntersecting;
     if (near){ load(); kick(); }
-  }, {rootMargin: "1200px 0px"}).observe(sec);
+  }, {rootMargin: "600px 0px"}).observe(sec);
   addEventListener("scroll", kick, {passive: true});
   addEventListener("resize", kick);
   mq.addEventListener("change", function(){ make(); if (near){ load(); kick(); } });
