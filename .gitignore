@@ -11,3 +11,5 @@
 !og-card.jpg
 !media/build/
 !media/build/*.webp
+!media/types/
+!media/types/*.webp

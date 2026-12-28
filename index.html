@@ -634,7 +634,37 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
   .map-base::after{animation:mapPulse 2.4s ease-out infinite!important}
 }
 
+.types{background:var(--ink);color:#fff}
+.ty-head{text-align:center;margin-bottom:26px}
+.ty-head .h-sec{color:#fff}
+.ty-lead{color:var(--on-ink-2);margin-top:10px}
+.ty-stage{position:relative;aspect-ratio:1920/1072;max-width:1080px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--ink-2);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.ty-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.ty-stage img.on{opacity:1}
+.ty-sws{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1080px;margin:18px auto 0}
+.ty-sw{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 0 4px;background:none;border:0;color:var(--on-ink-2);font-family:var(--body);font-size:.9rem;line-height:1.25;text-align:center;cursor:pointer}
+.ty-sw img{width:100%;height:84px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.16);transition:box-shadow .2s ease,transform .2s ease}
+.ty-sw:hover img{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.ty-sw[aria-pressed="true"]{color:#fff;font-weight:600}
+.ty-sw[aria-pressed="true"] img{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--brand)}
+.ty-sw:focus-visible{outline:2px solid var(--brand-lt);outline-offset:4px;border-radius:12px}
+.ty-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1080px;margin:22px auto 0}
+.ty-say{color:var(--on-ink-2)}
+.ty-say strong{display:block;color:#fff;font-family:var(--display);font-size:1.2rem}
+@media(max-width:860px){
+  .ty-stage{border-radius:14px;aspect-ratio:4/3}
+  .ty-stage img{object-position:38% 50%}
+  .ty-sws{grid-template-columns:repeat(3,1fr);gap:14px 10px}
+  .ty-sw{font-size:.82rem;gap:8px}
+  .ty-sw img{height:66px}
+  .ty-foot{flex-direction:column;align-items:stretch;gap:14px;text-align:center}
+  .ty-say{min-height:5.4em}
+  .types .btn{width:100%;justify-content:center}
+}
+
 @media(min-width:861px){.brand .logo-img{height:60px;width:104px}}
+
+@media(min-width:861px) and (max-width:990px){.nav-links{display:none}.burger{display:block}}
 @media(min-width:1025px){body .acc-strip .wrap{flex-wrap:nowrap;gap:28px}body .acc-strip .wrap>*,body .acc-strip a{white-space:nowrap}body .acc-strip a+.acc-strip-label{padding-left:28px}}
 @media(max-width:600px){.rev-score>.rev-sc:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}.ci-list a[href^="mailto"]{font-size:.9rem;letter-spacing:-.01em}}
 body .why-list p{color:var(--on-ink-2)}
@@ -649,6 +679,7 @@ body .why-list p{color:var(--on-ink-2)}
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#services">Services</a>
+      <a href="#types">Finishes</a>
       <a href="#ba">Before and After</a>
       <a href="#work">Our Work</a>
       <a href="#reviews">Reviews</a>
@@ -668,6 +699,7 @@ body .why-list p{color:var(--on-ink-2)}
 </header>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#services">Services</a>
+  <a href="#types">Finishes</a>
   <a href="#ba">Before and After</a>
   <a href="#work">Our Work</a>
   <a href="#reviews">Reviews</a>
@@ -824,6 +856,31 @@ body .why-list p{color:var(--on-ink-2)}
       <li><i aria-hidden="true"></i><strong>Windows and doors</strong><span>Glazing and front door in</span></li>
       <li><i aria-hidden="true"></i><strong>The grounds</strong><span>Patio, planting and drive</span></li>
     </ol>
+  </div>
+</section>
+
+<section class="types pad" id="types">
+  <div class="wrap">
+    <div class="ty-head">
+      <span class="eyebrow on-dark">Now Choose Yours</span>
+      <h2 class="h-sec">Same House, Six Finishes</h2>
+      <p class="ty-lead">Tap a finish to see it on the walls.</p>
+    </div>
+    <div class="ty-stage" id="tyStage">
+      <img class="on" src="media/types/stone.webp" width="1920" height="1072" alt="New build house finished in natural stone" loading="lazy">
+    </div>
+    <div class="ty-sws" role="group" aria-label="Wall finishes">
+        <button type="button" class="ty-sw" data-ty="stone" data-name="Natural Stone" data-say="Local stone that looks like it has always been there." aria-pressed="true"><img src="media/types/sw-stone.webp" width="144" height="144" alt="" loading="lazy"><span>Natural Stone</span></button>
+        <button type="button" class="ty-sw" data-ty="brick" data-name="Red Brick" data-say="Warm, familiar and very little upkeep." aria-pressed="false"><img src="media/types/sw-brick.webp" width="144" height="144" alt="" loading="lazy"><span>Red Brick</span></button>
+        <button type="button" class="ty-sw" data-ty="render" data-name="White Render" data-say="Clean and bright, with crisp modern lines." aria-pressed="false"><img src="media/types/sw-render.webp" width="144" height="144" alt="" loading="lazy"><span>White Render</span></button>
+        <button type="button" class="ty-sw" data-ty="cedar" data-name="Cedar Cladding" data-say="Real timber that softens to silver over time." aria-pressed="false"><img src="media/types/sw-cedar.webp" width="144" height="144" alt="" loading="lazy"><span>Cedar Cladding</span></button>
+        <button type="button" class="ty-sw" data-ty="black" data-name="Black Timber" data-say="Bold and modern. Stands out for the right reasons." aria-pressed="false"><img src="media/types/sw-black.webp" width="144" height="144" alt="" loading="lazy"><span>Black Timber</span></button>
+        <button type="button" class="ty-sw" data-ty="mix" data-name="Stone and Render" data-say="Traditional at the front, lighter at the sides." aria-pressed="false"><img src="media/types/sw-mix.webp" width="144" height="144" alt="" loading="lazy"><span>Stone and Render</span></button>
+    </div>
+    <div class="ty-foot">
+      <p class="ty-say" id="tySay" aria-live="polite"><strong>Natural Stone</strong> <span>Local stone that looks like it has always been there.</span></p>
+      <a class="btn btn-brand" id="tyAsk" href="mailto:hello@constructionderbyshire.co.uk?subject=New%20project%20enquiry%20from%20your%20website" data-track="email">Ask About This Finish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -1519,7 +1576,8 @@ body .why-list p{color:var(--on-ink-2)}
     var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>';
     var LOGOS = {
       g: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>',
-      f: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+      f: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+,
       checkatrade: '<span class="rev-logo" style="display:block;width:34px;height:34px;background:var(--a-badge-checkatrade-webp) center/contain no-repeat"></span>',
       trustatrader: '<span class="rev-logo" style="display:block;width:34px;height:34px;background:var(--a-badge-trustatrader-webp) center/contain no-repeat"></span>'
     };
@@ -1717,6 +1775,38 @@ body .why-list p{color:var(--on-ink-2)}
   addEventListener("scroll", kick, {passive: true});
   addEventListener("resize", kick);
   mq.addEventListener("change", function(){ make(); if (near){ load(); kick(); } });
+})();
+</script>
+<script>
+
+(function(){
+  var st = document.getElementById("tyStage"), ask = document.getElementById("tyAsk"), say = document.getElementById("tySay");
+  if (!st) return;
+  var sws = document.querySelectorAll(".ty-sw"), base = ask.href.split("?")[0], want = 0;
+  function url(c){ return "media/types/" + c + ".webp"; }
+  function like(n){ ask.href = base + "?subject=" + encodeURIComponent("New project enquiry: " + n) + "&body=" + encodeURIComponent("Hi Rob, I found you on your website and I like the look of the " + n + " finish. Could we talk about my project?\r\n\r\nName: \r\nPhone: \r\nWhere the site is: \r\nWhat I am planning: "); }
+  function pick(b){
+    var id = ++want, im = new Image();
+    sws.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    say.innerHTML = "<strong>" + b.dataset.name + "</strong> <span>" + b.dataset.say + "</span>";
+    like(b.dataset.name);
+    im.alt = "New build house finished in " + b.dataset.name.toLowerCase(); im.width = 1920; im.height = 1072;
+    im.onload = function(){
+      if (id !== want) return;
+      st.appendChild(im); im.offsetWidth; im.className = "on";
+      setTimeout(function(){ while (st.firstElementChild !== im && st.contains(im)) st.removeChild(st.firstElementChild); }, 560);
+    };
+    im.src = url(b.dataset.ty);
+  }
+  sws.forEach(function(b){ b.addEventListener("click", function(){ pick(b); }); });
+  like("Natural Stone");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(e){
+      if (!e[0].isIntersecting) return;
+      io.disconnect(); sws.forEach(function(b){ new Image().src = url(b.dataset.ty); });
+    }, {rootMargin: "300px 0px"});
+    io.observe(st);
+  }
 })();
 </script>
 
